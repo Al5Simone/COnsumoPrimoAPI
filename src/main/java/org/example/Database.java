@@ -5,7 +5,6 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.sql.PreparedStatement;
 
-
 public class Database {
     private static Database instance;
     private final Connection connection;

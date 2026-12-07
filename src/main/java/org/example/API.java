@@ -45,5 +45,6 @@ public class API {
         String abilita = json.getAsJsonArray("abilities").get(0).getAsJsonObject().getAsJsonObject("ability").get("name").getAsString();
 
         return new Pokemon(id, nome, tipo1, tipo2, hp, abilita);
+
     }
 }
