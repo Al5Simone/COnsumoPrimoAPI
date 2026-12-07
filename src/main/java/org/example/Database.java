@@ -33,14 +33,14 @@ public class Database {
             throw new SQLException("Connessione al database persa");
         }
 
-        String query = "INSERT INTO Pokemon (\"index\", nome, tipo1, tipo2, HP, abilita) VALUES (?, ?, ?, ?, ?, ?)";
+        String query = "INSERT INTO Pokemon (numero, nome, tipo1, tipo2, HP, abilita) VALUES (?, ?, ?, ?, ?, ?)";
         try (PreparedStatement statement = connection.prepareStatement(query)) {
-            statement.setInt(1, pokemon.index);
-            statement.setString(2, pokemon.nome);
-            statement.setString(3, pokemon.tipo1);
-            statement.setString(4, pokemon.tipo2);
-            statement.setInt(5, pokemon.HP);
-            statement.setString(6, pokemon.abilita);
+            statement.setInt(1, pokemon.id());
+            statement.setString(2, pokemon.nome());
+            statement.setString(3, pokemon.tipo1());
+            statement.setString(4, pokemon.tipo2());
+            statement.setInt(5, pokemon.HP());
+            statement.setString(6, pokemon.abilita());
             return statement.executeUpdate() == 1;
         }
     }
